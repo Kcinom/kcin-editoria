@@ -1,4 +1,5 @@
 ---
+import { REDES } from '../lib/contato.js';
 // Layout base — usado em todas as páginas
 export interface Props {
   title: string;
@@ -107,9 +108,7 @@ import '../styles/global.css';
         <div class="footer-section">
           <h4 class="footer-heading">Conecte-se</h4>
           <ul class="social-links">
-            <li><a href="#" class="link-elegant" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="#" class="link-elegant" target="_blank" rel="noopener">TikTok</a></li>
-            <li><a href="#" class="link-elegant" target="_blank" rel="noopener">Amazon</a></li>
+            {REDES.map((r) => <li><a href={r.url} class="link-elegant" target="_blank" rel="noopener">{r.nome}</a></li>)}
           </ul>
         </div>
       </div>

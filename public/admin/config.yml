@@ -137,11 +137,12 @@ collections:
       
       - name: "contato"
         label: "Contato"
-        file: "src/content/config/contato.md"
+        file: "src/data/contato.json"
         fields:
           - {label: "Email", name: "email", widget: "string"}
-          - {label: "Instagram", name: "instagram", widget: "string", required: false}
-          - {label: "TikTok", name: "tiktok", widget: "string", required: false}
+          - {label: "Instagram (link completo)", name: "instagram", widget: "string", required: false}
+          - {label: "TikTok (link completo)", name: "tiktok", widget: "string", required: false}
+          - {label: "Pinterest (link completo)", name: "pinterest", widget: "string", required: false}
           - {label: "Wattpad", name: "wattpad", widget: "string", required: false}
           - {label: "Amazon Author Page", name: "amazon", widget: "string", required: false}
 

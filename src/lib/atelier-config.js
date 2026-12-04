@@ -10,4 +10,5 @@ export const SUPABASE_KEY = 'sb_publishable_vwKqlDwanXD6RegXYS3wvg_LggBbqdy';
 export const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORM_ID';
 
 // Seu e-mail de contato do Atelier (aparece nos modelos de resposta do painel).
-export const EMAIL_ATELIER = 'contato@kcineditoria.com.br';
+import { EMAIL } from './contato.js';
+export const EMAIL_ATELIER = EMAIL;

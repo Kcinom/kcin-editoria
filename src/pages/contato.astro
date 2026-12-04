@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { EMAIL, REDES } from '../lib/contato.js';
 ---
 
 <BaseLayout title="Contato">
@@ -32,16 +33,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="channel-card fade-in">
           <h3>Contato Geral</h3>
           <p>Dúvidas sobre livros, parcerias editoriais, imprensa.</p>
-          <a href="mailto:contato@kcineditoria.com.br" class="link-elegant">contato@kcineditoria.com.br</a>
+          {EMAIL && <a href={`mailto:${EMAIL}`} class="link-elegant">{EMAIL}</a>}
         </div>
         
         <div class="channel-card fade-in">
           <h3>Redes Sociais</h3>
           <p>Atualizações, bastidores e novidades das séries.</p>
           <div class="social-grid">
-            <a href="#" class="link-elegant" target="_blank" rel="noopener">Instagram</a>
-            <a href="#" class="link-elegant" target="_blank" rel="noopener">TikTok</a>
-            <a href="#" class="link-elegant" target="_blank" rel="noopener">Threads</a>
+            {REDES.map((r) => <a href={r.url} class="link-elegant" target="_blank" rel="noopener">{r.nome}</a>)}
           </div>
         </div>
         
