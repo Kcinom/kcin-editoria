@@ -110,6 +110,50 @@ const evolucaoMemorias = [
     destaque: true,
   },
 ];
+
+const evolucaoDragao = [
+  {
+    titulo: 'O começo: a mulher dracônica',
+    texto: 'Uma capa simples para a primeira publicação online: a protagonista dracônica no centro, entre escamas.',
+    capas: ['dragao-1-wattpad.jpg'],
+  },
+  {
+    titulo: 'O território humano',
+    texto: 'A floresta entra na capa e mostra onde a história acontece.',
+    capas: ['dragao-2-floresta.jpg'],
+  },
+  {
+    titulo: 'O primeiro encontro',
+    texto: 'Ela escondida, observando um homem na floresta: a primeira cena em que os dois se encontram.',
+    capas: ['dragao-3-encontro.jpg'],
+  },
+  {
+    titulo: 'Olhando para o céu',
+    texto: 'A visão de quem está entre as árvores e vê um dragão passar voando.',
+    capas: ['dragao-4-ceu.jpg'],
+  },
+  {
+    titulo: 'A realeza dracônica',
+    texto: 'Já como A Princesa e o Dragão: o dragão ganha destaque, com fundo verde, sombra de árvore e título dourado de realeza.',
+    capas: ['dragao-5-realeza.jpg'],
+  },
+  {
+    titulo: 'Os protagonistas',
+    texto: 'Ela usa o poder de ficar invisível de um lado da árvore, ele está do outro, e o dragão sobe pelo tronco como fumaça.',
+    capas: ['dragao-6-personagens.jpg'],
+  },
+  {
+    titulo: 'Hoje: O Sussurro do Dragão',
+    texto: 'De volta ao dragão central, agora esmaecido, com título prateado e letras de um alfabeto próprio escondidas. A cada volume o dragão ganha mais cabeças: a série cresce, e a família também.',
+    capas: ['sussurro-i.jpg', 'sussurro-ii.jpg', 'sussurro-iii.jpg', 'sussurro-iv.jpg', 'sussurro-v.jpg'],
+    destaque: true,
+  },
+];
+
+const portfolio = [
+  { titulo: 'Memórias que Trazem a Guerra', subtitulo: 'Ficção científica', etapas: evolucaoMemorias },
+  { titulo: 'O Sussurro do Dragão', subtitulo: 'Fantasia · antes The Wounded Dragon e A Princesa e o Dragão', etapas: evolucaoDragao },
+];
 ---
 
 <BaseLayout
@@ -177,23 +221,29 @@ const evolucaoMemorias = [
     <div class="container">
       <h2 class="al-h2">Capas que nascem da história</h2>
       <p class="al-p">
-        Cada capa começa pela leitura. Veja como a capa de
-        <em>Memórias que Trazem a Guerra</em> foi mudando conforme a história amadureceu.
+        Cada capa começa pela leitura. Veja como as capas foram mudando
+        conforme cada história amadureceu.
       </p>
-      <ol class="timeline">
-        {evolucaoMemorias.map((etapa, i) => (
-          <li class="timeline-step">
-            <div class="timeline-label">
-              <span class="timeline-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{etapa.titulo}</h3>
-              <p>{etapa.texto}</p>
-            </div>
-            <div class={`timeline-covers ${etapa.destaque ? 'is-atual' : ''}`}>
-              {etapa.capas.map(c => <img src={`/capas/${c}`} alt={`Memórias que Trazem a Guerra — ${etapa.titulo}`} loading="lazy" />)}
-            </div>
-          </li>
-        ))}
-      </ol>
+      {portfolio.map((livro) => (
+        <div class="pf-livro">
+          <h3 class="pf-livro-titulo">{livro.titulo}</h3>
+          {livro.subtitulo && <p class="pf-livro-sub">{livro.subtitulo}</p>}
+          <ol class="timeline">
+            {livro.etapas.map((etapa, i) => (
+              <li class="timeline-step">
+                <div class="timeline-label">
+                  <span class="timeline-num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{etapa.titulo}</h3>
+                  <p>{etapa.texto}</p>
+                </div>
+                <div class={`timeline-covers ${etapa.destaque ? 'is-atual' : ''}`}>
+                  {etapa.capas.map(c => <img src={`/capas/${c}`} alt={`${livro.titulo} — ${etapa.titulo}`} loading="lazy" />)}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -575,12 +625,21 @@ const evolucaoMemorias = [
 <style>
   /* Portfólio — linha do tempo */
   .al-portfolio { padding: var(--space-12) 0; }
+  .pf-livro { margin-top: var(--space-12); }
+  .pf-livro + .pf-livro { padding-top: var(--space-12); border-top: 1px solid rgba(212, 165, 116, 0.35); }
+  .pf-livro-titulo {
+    font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    color: var(--kcin-gold-light); text-align: center; margin: 0;
+  }
+  .pf-livro-sub { text-align: center; font-family: var(--font-serif); font-style: italic; color: var(--kcin-ash); margin: var(--space-2) 0 0; }
+  .timeline-covers.is-atual img + img { width: 120px; }
+
   .portfolio-intro {
     font-family: var(--font-serif); font-size: var(--text-lg);
     color: var(--kcin-parchment); line-height: 1.7; max-width: 640px; margin: var(--space-4) auto 0;
   }
   .portfolio-intro em { color: var(--kcin-gold); }
-  .timeline { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: var(--space-12); }
+  .timeline { list-style: none; padding: 0; margin: var(--space-8) 0 0; display: grid; gap: var(--space-12); }
   .timeline-step {
     display: grid; grid-template-columns: minmax(200px, 1fr) 2.2fr; gap: var(--space-8);
     align-items: center; padding-bottom: var(--space-12);
