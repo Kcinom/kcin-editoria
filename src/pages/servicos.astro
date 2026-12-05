@@ -144,7 +144,12 @@ const evolucaoDragao = [
   },
   {
     titulo: 'Hoje: O Sussurro do Dragão',
-    texto: 'De volta ao dragão central, agora esmaecido, com o título na mesma paleta de cores de cada volume e letras de um alfabeto próprio escondidas. Cada livro da série tem o próprio título, do Sussurro ao Trono do Dragão, e a cada volume o dragão ganha mais cabeças: a série cresce, e a família também.',
+    texto: 'De volta ao dragão central, agora esmaecido, com o título na mesma paleta de cores de cada volume, escolhida a partir do título, e letras de um alfabeto próprio escondidas. Cada livro da série tem o próprio título, do Sussurro ao Trono do Dragão, e a cada volume o dragão ganha mais cabeças: a série cresce, e a família também.',
+    cores: [
+      { livro: 'O Sussurro', cor: 'verde', motivo: 'a cena em que ele sussurra para ela fugir' },
+      { livro: 'O Silêncio', cor: 'vermelho', motivo: 'as cenas mais violentas, quando ele, controlado por magia, vira uma fera' },
+      { livro: 'A Fúria', cor: 'cinza, quase preto', motivo: 'a escuridão que a família atravessa, enquanto ele começa a recuperar a consciência' },
+    ],
     capas: ['sussurro-i.jpg', 'sussurro-ii.jpg', 'sussurro-iii.jpg', 'sussurro-iv.jpg', 'sussurro-v.jpg'],
     destaque: true,
   },
@@ -235,6 +240,11 @@ const portfolio = [
                   <span class="timeline-num">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{etapa.titulo}</h3>
                   <p>{etapa.texto}</p>
+                  {etapa.cores && (
+                    <ul class="pf-cores">
+                      {etapa.cores.map(c => <li><strong>{c.livro}</strong> · {c.cor}: {c.motivo}.</li>)}
+                    </ul>
+                  )}
                 </div>
                 <div class={`timeline-covers ${etapa.destaque ? 'is-atual' : ''}`}>
                   {etapa.capas.map(c => <img src={`/capas/${c}`} alt={`${livro.titulo} — ${etapa.titulo}`} loading="lazy" />)}
@@ -626,6 +636,10 @@ const portfolio = [
   /* Portfólio — linha do tempo */
   .al-portfolio { padding: var(--space-12) 0; }
   .pf-livro { margin-top: var(--space-12); }
+  .pf-cores { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); }
+  .pf-cores li { font-family: var(--font-serif); color: var(--kcin-parchment); line-height: 1.6; font-size: var(--text-base); }
+  .pf-cores strong { color: var(--kcin-gold-light); }
+
   .pf-livro + .pf-livro { padding-top: var(--space-12); border-top: 1px solid rgba(212, 165, 116, 0.35); }
   .pf-livro-titulo {
     font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 1.8rem);
