@@ -1,5 +1,6 @@
 ---
 import Icon from '../components/Icon.astro';
+import { EMAIL } from '../lib/contato.js';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SUPABASE_URL, SUPABASE_KEY, FORMSPREE_URL } from '../lib/atelier-config.js';
 
@@ -85,6 +86,30 @@ const generosAtendidos = [
 ];
 
 const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+const evolucaoMemorias = [
+  {
+    titulo: 'O começo: o sistema solar',
+    texto: 'A guerra entre planetas vista de longe, com o espaço inteiro na capa.',
+    capas: ['memorias-m1-espaco.jpg'],
+  },
+  {
+    titulo: 'Uma cor por volume',
+    texto: 'Cada volume ganhou a própria cor e o próprio planeta, cada vez mais destruído conforme a guerra avança.',
+    capas: ['memorias-m2-ilustrada-1.jpg', 'memorias-m2-ilustrada-2.jpg', 'memorias-m2-planeta-1.jpg', 'memorias-m2-planeta-2.jpg', 'memorias-m2-planeta-3.jpg', 'memorias-m2-planeta-4.jpg'],
+  },
+  {
+    titulo: 'A capital de Marte',
+    texto: 'A capa entra na história: a cidade marciana sob um céu vermelho, com a identidade mantida em toda a série.',
+    capas: ['memorias-m3-cidade-1.jpg', 'memorias-m3-serie-2.jpg', 'memorias-m3-serie-3.jpg', 'memorias-m3-serie-4.jpg'],
+  },
+  {
+    titulo: 'Hoje: a guerra escondida',
+    texto: 'O azul passa calma e frieza ao mesmo tempo, e as sombras escondem o que não se vê de longe. As vinhetas tecnológicas lembram o laboratório dos experimentos, e o título usa o alfabeto criado para Marte e Saturno.',
+    capas: ['memorias.jpg'],
+    destaque: true,
+  },
+];
 ---
 
 <BaseLayout
@@ -148,6 +173,29 @@ const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL
     </div>
   </section>
 
+  <section class="al-portfolio" id="portfolio">
+    <div class="container">
+      <h2 class="al-h2">Capas que nascem da história</h2>
+      <p class="al-p">
+        Cada capa começa pela leitura. Veja como a capa de
+        <em>Memórias que Trazem a Guerra</em> foi mudando conforme a história amadureceu.
+      </p>
+      <ol class="timeline">
+        {evolucaoMemorias.map((etapa, i) => (
+          <li class="timeline-step">
+            <div class="timeline-label">
+              <span class="timeline-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{etapa.titulo}</h3>
+              <p>{etapa.texto}</p>
+            </div>
+            <div class={`timeline-covers ${etapa.destaque ? 'is-atual' : ''}`}>
+              {etapa.capas.map(c => <img src={`/capas/${c}`} alt={`Memórias que Trazem a Guerra — ${etapa.titulo}`} loading="lazy" />)}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
   <section class="services">
     <div class="container">
@@ -378,7 +426,7 @@ const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL
         </div>
 
         <p class="quote-note">
-          Dúvidas: <a href="mailto:contato@kcineditoria.com.br" class="link-elegant">contato@kcineditoria.com.br</a>
+          {EMAIL && <>Dúvidas: <a href={`mailto:${EMAIL}`} class="link-elegant">{EMAIL}</a></>}
         </p>
       </div>
     </div>
@@ -525,6 +573,38 @@ const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL
 </script>
 
 <style>
+  /* Portfólio — linha do tempo */
+  .al-portfolio { padding: var(--space-12) 0; }
+  .portfolio-intro {
+    font-family: var(--font-serif); font-size: var(--text-lg);
+    color: var(--kcin-parchment); line-height: 1.7; max-width: 640px; margin: var(--space-4) auto 0;
+  }
+  .portfolio-intro em { color: var(--kcin-gold); }
+  .timeline { list-style: none; padding: 0; margin: var(--space-12) 0 0; display: grid; gap: var(--space-12); }
+  .timeline-step {
+    display: grid; grid-template-columns: minmax(200px, 1fr) 2.2fr; gap: var(--space-8);
+    align-items: center; padding-bottom: var(--space-12);
+    border-bottom: 1px solid rgba(212, 165, 116, 0.15);
+  }
+  .timeline-step:last-child { border-bottom: 0; }
+  .timeline-num { font-family: var(--font-display); font-size: var(--text-3xl); color: var(--kcin-gold); }
+  .timeline-label h3 {
+    font-family: var(--font-display); font-size: var(--text-lg); color: var(--kcin-gold-light);
+    letter-spacing: 0.08em; margin: var(--space-2) 0 var(--space-3);
+  }
+  .timeline-label p { font-family: var(--font-serif); color: var(--kcin-parchment); line-height: 1.7; margin: 0; }
+  .timeline-covers { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .timeline-covers img {
+    width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  .timeline-covers.is-atual img { width: 220px; border: 1px solid var(--kcin-gold); }
+  @media (max-width: 760px) {
+    .timeline-step { grid-template-columns: 1fr; }
+    .timeline-covers img { width: 30%; }
+    .timeline-covers.is-atual img { width: 60%; }
+  }
+
   .atelier-hero {
     padding: var(--space-16) 0 var(--space-12);
     text-align: center;
