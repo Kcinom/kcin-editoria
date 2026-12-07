@@ -17,7 +17,9 @@ const PRECOS = {
   descontoCompleto: 0.15,   // capa + miolo juntos
   descontoSeriePorVolume: 0.05, // cada volume extra ganha +5% de desconto...
   descontoSerieMax: 0.25,       // ...até no máximo 25%
-  urgencia: 0.25            // prazo curto
+  urgencia: 0.25,           // prazo curto
+  // OFERTA DE ABERTURA — quando as 5 vagas acabarem, troque ativa para false.
+  abertura: { ativa: true, desconto: 0.15, vagas: 5 }
 };
 
 const servicos = [
@@ -228,6 +230,13 @@ const portfolio = [
         <li><span class="al-price-name">Capa + miolo</span><span class="al-price-value">a partir de {brl(servicos[2].from)}</span></li>
       </ul>
       <p class="al-price-note">Pagamento em duas partes: metade para começar, metade na entrega.</p>
+      {PRECOS.abertura.ativa && (
+        <p class="al-oferta">
+          <strong>Abertura do Atelier:</strong> as {PRECOS.abertura.vagas} primeiras fichas aceitas ganham
+          {' '}{PRECOS.abertura.desconto * 100}% de desconto, em troca de um depoimento sobre a capa.
+          <a href="#orcamento">Calcular meu orçamento</a>
+        </p>
+      )}
     </div>
   </section>
 
@@ -491,6 +500,7 @@ const portfolio = [
               <li>Os 50% restantes são pagos antes da entrega dos arquivos finais.</li>
               <li>Até 2 rodadas de revisão inclusas; revisões extras são orçadas à parte.</li>
               <li>Toda a comunicação acontece por e-mail.</li>
+              {PRECOS.abertura.ativa && <li>Oferta de abertura: o desconto vale para as {PRECOS.abertura.vagas} primeiras fichas aceitas, em troca de um depoimento sobre o trabalho, que pode aparecer no site.</li>}
             </ul>
             <label class="form-check">
               <input type="checkbox" name="aceite_termos" value="sim" required />
@@ -569,6 +579,9 @@ const portfolio = [
     const urgente = $('f-prazo').value === 'urgente';
     if (urgente) { min *= 1 + PRECOS.urgencia; max *= 1 + PRECOS.urgencia; }
 
+    const abertura = PRECOS.abertura && PRECOS.abertura.ativa;
+    if (abertura) { min *= 1 - PRECOS.abertura.desconto; max *= 1 - PRECOS.abertura.desconto; }
+
     min = r10(min); max = r10(max);
 
     const texto = `${brl(min)} – ${brl(max)}`;
@@ -577,6 +590,7 @@ const portfolio = [
     if (volumes > 1) partes.push(`${volumes} volumes, com desconto progressivo de série`);
     if (servico === 'completo') partes.push(`${PRECOS.descontoCompleto * 100}% de desconto do pacote completo`);
     if (urgente) partes.push(`inclui +${PRECOS.urgencia * 100}% de urgência`);
+    if (abertura) partes.push(`${PRECOS.abertura.desconto * 100}% da oferta de abertura (primeiras ${PRECOS.abertura.vagas} fichas aceitas)`);
     $('estimate-detail').textContent = partes.join(' · ');
     $('estimate-pay').textContent = `Sinal de 50%: ${brl(r10(min / 2))} – ${brl(r10(max / 2))}`;
     $('f-estimativa').value = texto + (partes.length ? ` (${partes.join('; ')})` : '');
@@ -660,6 +674,15 @@ const portfolio = [
 </script>
 
 <style>
+  .al-oferta {
+    margin: var(--space-6) auto 0; max-width: 760px; text-align: center;
+    padding: var(--space-4) var(--space-6); border-radius: 999px;
+    background: rgba(212, 165, 116, 0.18); border: 1px solid var(--kcin-gold);
+    font-family: var(--font-serif); color: var(--kcin-parchment); line-height: 1.6;
+  }
+  .al-oferta strong { color: var(--kcin-gold-light); }
+  .al-oferta a { color: var(--kcin-gold-light); font-weight: 600; margin-left: var(--space-2); white-space: nowrap; }
+
   /* Portfólio — linha do tempo */
   .al-portfolio { padding: var(--space-12) 0; }
   .pf-livro { margin-top: var(--space-12); }
