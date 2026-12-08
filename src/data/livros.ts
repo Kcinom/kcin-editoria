@@ -32,13 +32,13 @@ const livrosBase: Livro[] = [
   { title: 'David', subtitle: 'O Sacrifício', cover: '/capas/david-1.jpg', slug: 'david-sacrificio', genre: 'romantasy', series: 'Crônicas de Etéria', volume: 5, authors: ['Kcinom Nilpoj'] },
   { title: 'David', subtitle: 'O Governante', cover: '/capas/david-2.jpg', slug: 'david-governante', genre: 'romantasy', series: 'Crônicas de Etéria', volume: 6, authors: ['Kcinom Nilpoj'] },
   
-  // ===== Universo Miraa (Miraa de no Hansha 1-5, Ruraas, Florestas de Kagami 1-4) =====
-  { title: 'Miraa de no Hansha', subtitle: 'A Decisão de Amar', cover: '/capas/miraa.jpg', slug: 'miraa-1', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Miraa', volume: 1, authors: ['Kcinom Nilpoj'] },
-  { title: 'Ruraas', subtitle: 'A Origem', cover: '/capas/ruraa.jpg', slug: 'ruraas', genre: 'fantasy-eastern', series: 'Universo Miraa', volume: 6, authors: ['Kcinom Nilpoj'] },
-  { title: 'Florestas de Kagami', subtitle: 'Sussurrante', cover: '/capas/kagami-1.jpg', slug: 'kagami-i', genre: 'fantasy-eastern', series: 'Universo Miraa', volume: 7, authors: ['Kcinom Nilpoj'] },
-  { title: 'Florestas de Kagami', subtitle: 'Silêncio da Morte', cover: '/capas/kagami-2.jpg', slug: 'kagami-ii', genre: 'fantasy-eastern', series: 'Universo Miraa', volume: 8, authors: ['Kcinom Nilpoj'] },
-  { title: 'Florestas de Kagami', subtitle: 'Árvores Dançantes', cover: '/capas/kagami-3.jpg', slug: 'kagami-iii', genre: 'fantasy-eastern', series: 'Universo Miraa', volume: 9, authors: ['Kcinom Nilpoj'] },
-  { title: 'Florestas de Kagami', subtitle: 'Floresta Negra', cover: '/capas/kagami-4.jpg', slug: 'kagami-iv', genre: 'fantasy-eastern', series: 'Universo Miraa', volume: 10, authors: ['Kcinom Nilpoj'] },
+  // ===== Universo Mira (Mira 1-10, Ruraas, Florestas de Kagami 1-4) =====
+  { title: 'Mira', subtitle: 'A Decisão de Amar', cover: '/capas/miraa.jpg', slug: 'miraa-1', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 1, authors: ['Kcinom Nilpoj'] },
+  { title: 'Ruraas', subtitle: 'A Origem', cover: '/capas/ruraa.jpg', slug: 'ruraas', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 11, authors: ['Kcinom Nilpoj'] },
+  { title: 'Florestas de Kagami', subtitle: 'Sussurrante', cover: '/capas/kagami-1.jpg', slug: 'kagami-i', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 12, authors: ['Kcinom Nilpoj'] },
+  { title: 'Florestas de Kagami', subtitle: 'Silêncio da Morte', cover: '/capas/kagami-2.jpg', slug: 'kagami-ii', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 13, authors: ['Kcinom Nilpoj'] },
+  { title: 'Florestas de Kagami', subtitle: 'Árvores Dançantes', cover: '/capas/kagami-3.jpg', slug: 'kagami-iii', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 14, authors: ['Kcinom Nilpoj'] },
+  { title: 'Florestas de Kagami', subtitle: 'Floresta Negra', cover: '/capas/kagami-4.jpg', slug: 'kagami-iv', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 15, authors: ['Kcinom Nilpoj'] },
   
   // ===== Fanfics =====
   { title: 'Akiko', subtitle: 'A Bijuu Esquecida', cover: '/capas/akiko.jpg', slug: 'akiko', genre: 'fanfic', authors: ['Kcinom Nilpoj'], isWattpad: true, wattpadLink: 'https://www.wattpad.com/story/296533758-akiko-a-bijuu-esquecida' },
