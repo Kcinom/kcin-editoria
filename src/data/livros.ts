@@ -33,7 +33,16 @@ const livrosBase: Livro[] = [
   { title: 'David', subtitle: 'O Governante', cover: '/capas/david-2.jpg', slug: 'david-governante', genre: 'romantasy', series: 'Crônicas de Etéria', volume: 6, authors: ['Kcinom Nilpoj'] },
   
   // ===== Universo Mira (Mira 1-10, Ruraas, Florestas de Kagami 1-4) =====
-  { title: 'Mira', subtitle: 'A Decisão de Amar', cover: '/capas/miraa.jpg', slug: 'miraa-1', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 1, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'A Decisão de Amar', cover: '/capas/mira/mira-1.jpg', slug: 'miraa-1', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 1, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'O Preço de Amar', cover: '/capas/mira/mira-2.jpg', slug: 'mira-2', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 2, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Espiões e Traidores', cover: '/capas/mira/mira-3.jpg', slug: 'mira-3', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 3, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Aliados e Inimigos', cover: '/capas/mira/mira-4.jpg', slug: 'mira-4', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 4, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Sangue de Família', cover: '/capas/mira/mira-5.jpg', slug: 'mira-5', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 5, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Laços Escolhidos', cover: '/capas/mira/mira-6.jpg', slug: 'mira-6', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 6, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Guerreiros e Guardiões', cover: '/capas/mira/mira-7.jpg', slug: 'mira-7', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 7, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Batalhas e Promessas', cover: '/capas/mira/mira-8.jpg', slug: 'mira-8', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 8, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Livros e Cavalheiros', cover: '/capas/mira/mira-9.jpg', slug: 'mira-9', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 9, authors: ['Kcinom Nilpoj'] },
+  { title: 'Mira', subtitle: 'Último Capítulo', cover: '/capas/mira/mira-10.jpg', slug: 'mira-10', status: 'revisao', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 10, authors: ['Kcinom Nilpoj'] },
   { title: 'Ruraas', subtitle: 'A Origem', cover: '/capas/ruraa.jpg', slug: 'ruraas', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 11, authors: ['Kcinom Nilpoj'] },
   { title: 'Florestas de Kagami', subtitle: 'Sussurrante', cover: '/capas/kagami-1.jpg', slug: 'kagami-i', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 12, authors: ['Kcinom Nilpoj'] },
   { title: 'Florestas de Kagami', subtitle: 'Silêncio da Morte', cover: '/capas/kagami-2.jpg', slug: 'kagami-ii', genre: 'fantasy-eastern', series: 'Universo Mira', volume: 13, authors: ['Kcinom Nilpoj'] },
