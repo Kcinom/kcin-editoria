@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BookRow from '../components/BookRow.astro';
-import PosterCard from '../components/PosterCard.astro';
 import BookSheet from '../components/BookSheet.astro';
 import Icon from '../components/Icon.astro';
-import { livros, generos, fileiras, lancamentos, maisLidos, emRevisao } from '../data/livros';
-const rows = fileiras();
+import { livros, generos } from '../data/livros';
+import { fileiras, fileira, resultados, cartao } from '../scripts/acervo-vivo';
+const htmlFileiras = fileiras(livros).map(fileira).join('');
+const htmlResultados = resultados(livros).map(cartao).join('');
 ---
 
 <BaseLayout
@@ -27,17 +27,10 @@ const rows = fileiras();
       </div>
     </div>
 
-    <div id="rows" class="container rows">
-      <BookRow title="Novos para ler" books={lancamentos()} big />
-      <BookRow title="Mais lidos" books={maisLidos()} big />
-      <BookRow title="Em breve · em revisão" books={emRevisao()} />
-      {rows.map(r => <BookRow title={r.title} books={r.books} />)}
-    </div>
+    <div id="rows" class="container rows" set:html={htmlFileiras} />
 
     <div id="results" class="container results" hidden>
-      <div class="results-grid" id="results-grid">
-        {livros.map(l => <PosterCard livro={l} />)}
-      </div>
+      <div class="results-grid" id="results-grid" set:html={htmlResultados} />
       <p id="vazio" class="empty" hidden>Nenhum livro encontrado.</p>
     </div>
   </div>
@@ -74,10 +67,10 @@ const rows = fileiras();
   }));
   busca.addEventListener('input', aplicar);
 
-  import { atualizar, fileiras, fileira, poster } from '../scripts/acervo-vivo';
+  import { atualizar, fileiras, fileira, resultados, cartao } from '../scripts/acervo-vivo';
   atualizar((ls) => {
     rows.innerHTML = fileiras(ls).map(fileira).join('');
-    document.getElementById('results-grid')!.innerHTML = ls.map(poster).join('');
+    document.getElementById('results-grid')!.innerHTML = resultados(ls).map(cartao).join('');
     aplicar();
   });
 

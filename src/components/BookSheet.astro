@@ -1,5 +1,6 @@
 ---
-// Gaveta de detalhes do livro: sobe de baixo no celular, abre no centro no computador.
+// Gaveta de detalhes: sobe de baixo no celular, abre no centro no computador.
+// Mostra um livro OU uma série inteira (com os volumes listados como episódios, estilo Netflix).
 import Icon from './Icon.astro';
 import { livros, generos } from '../data/livros';
 const dados = livros.map(l => ({ ...l, genreLabel: generos[l.genre] ?? '' }));
@@ -7,6 +8,7 @@ const dados = livros.map(l => ({ ...l, genreLabel: generos[l.genre] ?? '' }));
 <dialog id="book-sheet" class="sheet" aria-labelledby="sheet-title">
   <div class="sheet-bg" aria-hidden="true"><img id="sheet-bg-img" alt="" /></div>
   <div class="sheet-grip" aria-hidden="true"></div>
+  <button type="button" id="sheet-back" class="sheet-back icon-btn" aria-label="Voltar para a série" title="Voltar para a série" hidden><Icon name="left" size={20} /></button>
   <button type="button" class="sheet-close icon-btn" aria-label="Fechar" title="Fechar"><Icon name="close" size={20} /></button>
   <div class="sheet-body">
     <img id="sheet-cover" class="sheet-cover" alt="" />
@@ -24,21 +26,49 @@ const dados = livros.map(l => ({ ...l, genreLabel: generos[l.genre] ?? '' }));
       <p id="sheet-toast" class="sheet-toast" role="status"></p>
     </div>
   </div>
+  <section id="sheet-volumes" class="sheet-volumes" aria-label="Volumes da série" hidden>
+    <div id="sheet-temporadas" class="sheet-temporadas" role="tablist" aria-label="Arcos da série"></div>
+    <ol id="sheet-lista" class="vol-lista"></ol>
+  </section>
 </dialog>
 <script type="application/json" id="livros-data" set:html={JSON.stringify(dados)} />
 
 <script>
+  import { series as montarSeries, slugSerie, type Serie } from '../scripts/acervo-vivo';
+
   const sheet = document.getElementById('book-sheet') as HTMLDialogElement;
   const data: any[] = JSON.parse(document.getElementById('livros-data')!.textContent || '[]');
-  const bySlug = new Map(data.map(l => [l.slug, l]));
-  (window as any).kcinSetLivros = (lista: any[]) => { bySlug.clear(); lista.forEach(l => bySlug.set(l.slug, l)); };
+  const bySlug = new Map<string, any>();
+  let bySerie = new Map<string, Serie>();
+  function carregar(lista: any[]) {
+    bySlug.clear(); lista.forEach(l => bySlug.set(l.slug, l));
+    bySerie = montarSeries(lista);
+  }
+  carregar(data);
+  (window as any).kcinSetLivros = carregar;
   const $ = (id: string) => document.getElementById(id)!;
+  const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const ICON_READ = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const ICON_PEN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  const podeLer = (l: any) => l.wattpadLink && l.status !== 'revisao';
+  let serieAberta: string | null = null;
 
+  function mostrar() {
+    $('sheet-toast').textContent = '';
+    if (!sheet.open) sheet.showModal();
+    sheet.scrollTop = 0;
+  }
+  function capa(src: string) {
+    ($('sheet-cover') as HTMLImageElement).src = src;
+    ($('sheet-bg-img') as HTMLImageElement).src = src;
+  }
+
+  /** Abre um livro */
   function open(slug: string, push = true) {
     const l = bySlug.get(slug);
     if (!l) return;
-    ($('sheet-cover') as HTMLImageElement).src = l.cover;
-    ($('sheet-bg-img') as HTMLImageElement).src = l.cover;
+    capa(l.cover);
+    const s = l.series ? bySerie.get(slugSerie(l.series)) : undefined;
     $('sheet-series').textContent = l.series ? `${l.series}${l.volume ? ' · vol. ' + l.volume : ''}` : '';
     $('sheet-title').textContent = l.title;
     $('sheet-subtitle').textContent = l.subtitle || '';
@@ -47,12 +77,86 @@ const dados = livros.map(l => ({ ...l, genreLabel: generos[l.genre] ?? '' }));
     $('sheet-synopsis').textContent = l.synopsis || '';
     $('sheet-synopsis').hidden = !l.synopsis;
     const read = $('sheet-read') as HTMLAnchorElement, buy = $('sheet-buy') as HTMLAnchorElement;
-    read.hidden = !l.wattpadLink || l.status === 'revisao'; if (l.wattpadLink) read.href = l.wattpadLink;
+    read.hidden = !podeLer(l); if (l.wattpadLink) read.href = l.wattpadLink;
+    read.setAttribute('aria-label', 'Ler no Wattpad'); read.title = 'Ler no Wattpad';
     buy.hidden = !l.amazonLink; if (l.amazonLink) buy.href = l.amazonLink;
-    $('sheet-toast').textContent = '';
-    if (!sheet.open) sheet.showModal();
+    $('sheet-volumes').hidden = true;
+    // veio de uma série (ou faz parte de uma): botão de voltar pra ela
+    const voltar = $('sheet-back');
+    voltar.hidden = !s;
+    voltar.dataset.serie = s?.slug ?? '';
+    serieAberta = null;
+    mostrar();
     if (push) history.replaceState(null, '', `#livro=${slug}`);
   }
+
+  /** Arcos dentro da série (ex.: Mikaela, Mathews, David). Só vale se agrupa de verdade. */
+  function temporadas(s: Serie) {
+    const g: { nome: string; vols: any[] }[] = [];
+    for (const v of s.volumes) {
+      const ult = g[g.length - 1];
+      if (ult && ult.nome === v.title) ult.vols.push(v); else g.push({ nome: v.title, vols: [v] });
+    }
+    return g.length > 1 && g.length < s.volumes.length ? g : [{ nome: '', vols: s.volumes }];
+  }
+  function lista(vols: any[]) {
+    $('sheet-lista').innerHTML = vols.map(v => {
+      const nome = v.subtitle && v.subtitle !== v.title ? `${v.title} – ${v.subtitle}` : v.title;
+      const selo = podeLer(v) ? `<span class="vol-selo vol-selo-ler" title="Disponível no Wattpad">${ICON_READ}</span>`
+        : v.status === 'revisao' ? `<span class="vol-selo" title="Em revisão">${ICON_PEN}</span>` : '';
+      return `<li><button type="button" class="vol-item" data-slug="${esc(v.slug)}" aria-label="${esc(`Volume ${v.volume ?? ''}: ${nome}`)}">`
+        + `<img src="${esc(v.cover)}" alt="" loading="lazy" decoding="async" />`
+        + `<span class="vol-texto"><span class="vol-num">Vol. ${esc(v.volume ?? '')}${v.status === 'revisao' ? ' · em revisão' : ''}</span>`
+        + `<span class="vol-nome">${esc(nome)}</span>`
+        + (v.synopsis ? `<span class="vol-sinopse">${esc(v.synopsis)}</span>` : '')
+        + `</span>${selo}</button></li>`;
+    }).join('');
+  }
+
+  /** Abre a série inteira */
+  function openSerie(slug: string, push = true) {
+    const s = bySerie.get(slug);
+    if (!s) return;
+    const vols = s.volumes as any[];
+    const legiveis = vols.filter(podeLer);
+    const revisao = vols.every(v => v.status === 'revisao');
+    capa(vols[0].cover);
+    $('sheet-series').textContent = `Série · ${vols.length} volumes` + (legiveis.length && legiveis.length < vols.length ? ` · ${legiveis.length} para ler` : '');
+    $('sheet-title').textContent = s.nome;
+    $('sheet-subtitle').textContent = '';
+    $('sheet-genre').textContent = vols[0].genreLabel ?? '';
+    $('sheet-status').hidden = !revisao;
+    const sinopse = vols[0].synopsis || '';
+    $('sheet-synopsis').textContent = sinopse;
+    $('sheet-synopsis').hidden = !sinopse;
+    const read = $('sheet-read') as HTMLAnchorElement;
+    read.hidden = !legiveis.length;
+    if (legiveis[0]) {
+      read.href = legiveis[0].wattpadLink;
+      const r = `Começar a ler: vol. ${legiveis[0].volume ?? 1}`;
+      read.setAttribute('aria-label', r); read.title = r;
+    }
+    ($('sheet-buy') as HTMLAnchorElement).hidden = true;
+    $('sheet-back').hidden = true;
+
+    const temps = temporadas(s);
+    const tabs = $('sheet-temporadas');
+    tabs.hidden = temps.length < 2;
+    tabs.innerHTML = temps.length < 2 ? '' : temps.map((t, i) =>
+      `<button type="button" class="temp-btn" role="tab" data-temp="${i}" aria-selected="${i === 0}">${esc(t.nome)} <span class="temp-n">${t.vols.length}</span></button>`).join('');
+    tabs.onclick = (e) => {
+      const b = (e.target as HTMLElement).closest('[data-temp]') as HTMLElement | null;
+      if (!b) return;
+      tabs.querySelectorAll('[data-temp]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      lista(temps[Number(b.dataset.temp)].vols);
+    };
+    lista(temps[0].vols);
+    $('sheet-volumes').hidden = false;
+    serieAberta = slug;
+    mostrar();
+    if (push) history.replaceState(null, '', `#serie=${slug}`);
+  }
+
   function close() {
     sheet.classList.add('closing');
     setTimeout(() => { sheet.classList.remove('closing'); sheet.close(); }, 220);
@@ -60,12 +164,28 @@ const dados = livros.map(l => ({ ...l, genreLabel: generos[l.genre] ?? '' }));
   }
 
   document.addEventListener('click', (e) => {
-    const card = (e.target as HTMLElement).closest('[data-slug]') as HTMLElement | null;
-    if (card) { e.preventDefault(); open(card.dataset.slug!); }
+    const alvo = e.target as HTMLElement;
+    // setas das fileiras
+    const seta = alvo.closest('.row-arrow') as HTMLElement | null;
+    if (seta) {
+      const track = seta.closest('.row')?.querySelector<HTMLElement>('.row-track');
+      track?.scrollBy({ left: Number(seta.dataset.dir) * track.clientWidth * 0.85, behavior: 'smooth' });
+      return;
+    }
+    if (alvo.closest('#sheet-back')) { openSerie($('sheet-back').dataset.serie!); return; }
+    const card = alvo.closest('[data-slug], [data-serie]') as HTMLElement | null;
+    if (!card) return;
+    e.preventDefault();
+    if (card.dataset.serie) openSerie(card.dataset.serie);
+    else open(card.dataset.slug!);
   });
   sheet.querySelector('.sheet-close')!.addEventListener('click', close);
   sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
-  sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  sheet.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    // Esc dentro de um volume volta pra série; senão fecha
+    if (!$('sheet-back').hidden && !serieAberta) openSerie($('sheet-back').dataset.serie!); else close();
+  });
   $('sheet-share').addEventListener('click', async () => {
     const url = location.href;
     const title = $('sheet-title').textContent || 'KCIN';
@@ -82,7 +202,7 @@ const dados = livros.map(l => ({ ...l, genreLabel: generos[l.genre] ?? '' }));
     if (e.changedTouches[0].clientY - startY > 90 && sheet.scrollTop <= 0) close();
   });
 
-  // link direto: /acervo#livro=slug
-  const m = location.hash.match(/livro=([\w-]+)/);
-  if (m) open(m[1], false);
+  // link direto: /acervo#livro=slug  ou  /acervo#serie=slug
+  const m = location.hash.match(/(livro|serie)=([\w-]+)/);
+  if (m) (m[1] === 'serie' ? openSerie : open)(m[2], false);
 </script>

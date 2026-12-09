@@ -44,6 +44,7 @@ Selo editorial indie multigênero. Duas frentes:
 - Atelier tem ORÇAMENTO AUTOMÁTICO no site (faixa mín–máx calculada pela tabela, em src/pages/servicos.astro → const PRECOS). Valor final confirmado por e-mail na análise da ficha.
 - Pagamento do Atelier: 50% de sinal por link de pagamento após aceitar o projeto + 50% por link antes da entrega dos arquivos finais.
 - Preço NÃO aparece nos livros (quem clica vai pra Amazon).
+- Séries com 2+ volumes aparecem como UM card (estilo Netflix). Ao abrir, a gaveta lista os volumes como episódios; se os volumes têm títulos que se repetem (Mikaela/Mathews/David, Mira/Ruraas/Kagami), viram abas de "temporada". Lógica em src/scripts/acervo-vivo.ts (series, fileiras, cartaoSerie) e src/components/BookSheet.astro. Link direto: /acervo#serie=slug-da-serie.
 
 ## TABELA DE PREÇO (usada pelo orçamento automático do site)
 
